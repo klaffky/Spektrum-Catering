@@ -25,10 +25,11 @@ const WOCHENKARTE = {
   ],
 };
 
-// Tabs aufbauen
+// Tabs aufbauen (nur auf der Startseite)
 const tabs = document.querySelector(".menu__tabs");
 const panel = document.querySelector(".menu__panel");
 const days = Object.keys(WOCHENKARTE);
+if (tabs && panel) {
 
 function showDay(day) {
   tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.day === day));
@@ -55,9 +56,11 @@ days.forEach(day => {
 // heutigen Wochentag vorauswählen (Wochenende → Montag)
 const wd = new Date().getDay(); // 0 = So
 showDay(days[wd >= 1 && wd <= 5 ? wd - 1 : 0]);
+}
 
 // Datum auf dem Bon, Jahr im Footer
-document.querySelector("[data-today]").textContent =
+const today = document.querySelector("[data-today]");
+if (today) today.textContent =
   new Date().toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
@@ -76,7 +79,7 @@ nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
 }));
 
 // Anfrageformular → E-Mail
-document.getElementById("anfrage").addEventListener("submit", e => {
+document.getElementById("anfrage")?.addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const subject = `Anfrage: ${f.get("anlass")}`;

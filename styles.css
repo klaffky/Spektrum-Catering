@@ -271,3 +271,20 @@ p { margin: 0 0 1em; }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Rechtliche Seiten ---------- */
+.legal { padding: clamp(3rem, 8vw, 6rem) var(--pad) clamp(4rem, 9vw, 7rem); max-width: 52rem; }
+.legal h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-bottom: 0.75rem; }
+.legal .stand { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 3rem; }
+.legal h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin: 3rem 0 1rem; padding-top: 1.25rem; border-top: 1.5px solid var(--ink); }
+.legal h3 { font: 700 1rem var(--sans); margin: 1.75rem 0 0.5rem; }
+.legal p, .legal li { max-width: 44rem; }
+.legal ul { padding-left: 1.2rem; margin: 0 0 1em; }
+.legal li { margin-bottom: 0.35rem; }
+.legal address { font-style: normal; font: 1.2rem/1.45 var(--serif); margin-bottom: 1em; }
+.legal a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.legal a:hover { color: var(--tomato); }
+.todo { background: var(--mustard); color: var(--ink); padding: 0 0.3em; font: inherit; border-radius: 2px; }
+.back { display: inline-block; margin-bottom: 2rem; }
+.back::after { content: none; }
+.back::before { content: "← "; }
